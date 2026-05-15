@@ -1,8 +1,16 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #050304;
+  --foreground: #fff7ed;
+
+  --lop-black: #050304;
+  --lop-charcoal: #120d10;
+  --lop-gold: #d4af37;
+  --lop-soft-gold: #f5d76e;
+  --lop-champagne: #fff1c7;
+  --lop-blush: #f7c6d9;
+  --lop-cream: #fff7ed;
 }
 
 @theme inline {
@@ -12,15 +20,56 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, rgba(247, 198, 217, 0.16), transparent 32%),
+    radial-gradient(circle at top right, rgba(212, 175, 55, 0.15), transparent 35%),
+    linear-gradient(180deg, #050304 0%, #080506 42%, #050304 100%);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+a {
+  text-decoration: none;
+}
+
+::selection {
+  background: rgba(212, 175, 55, 0.35);
+  color: #ffffff;
+}
+
+.luxury-card {
+  border: 1px solid rgba(212, 175, 55, 0.22);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.025)),
+    rgba(5, 3, 4, 0.75);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(18px);
+}
+
+.gold-text {
+  background: linear-gradient(90deg, #b8860b, #d4af37, #f5d76e, #fff1c7);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.soft-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(212, 175, 55, 0.45),
+    rgba(247, 198, 217, 0.28),
+    transparent
+  );
 }
