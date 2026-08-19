@@ -1,20 +1,4 @@
 import Link from "next/link";
-import { Great_Vibes, Montserrat, Playfair_Display } from "next/font/google";
-
-const playfair = Playfair_Display({
-  subsets: ["latin"],
-  weight: ["600", "700", "800", "900"],
-});
-
-const script = Great_Vibes({
-  subsets: ["latin"],
-  weight: "400",
-});
-
-const montserrat = Montserrat({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800", "900"],
-});
 
 export default function PhotographyPage() {
   const packages = [
@@ -113,18 +97,15 @@ export default function PhotographyPage() {
   ];
 
   return (
-    <main
-      className={`${montserrat.className} min-h-screen overflow-hidden bg-[#030202] pb-24 text-white`}
-    >
+    <main className="font-sans min-h-screen overflow-hidden bg-[#030202] pb-24 text-white">
       {/* HEADER */}
       <header className="sticky top-0 z-50 border-b border-[#FFD700]/20 bg-[#030202]/90 backdrop-blur-xl">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 md:px-8 md:py-4">
           <Link href="/" className="min-w-0">
-            <p
-              className={`${playfair.className} truncate text-lg font-black tracking-wide text-[#FFF1B8] md:text-2xl`}
-            >
+            <p className="font-serif truncate text-lg font-black tracking-wide text-[#FFF1B8] md:text-2xl">
               Look Of Perfection
             </p>
+
             <p className="mt-0.5 text-[9px] font-bold uppercase tracking-[0.28em] text-[#FFD700] md:text-[10px]">
               Photography
             </p>
@@ -179,15 +160,11 @@ export default function PhotographyPage() {
               Portraits • Milestones • Memories
             </p>
 
-            <p
-              className={`${script.className} mb-[-0.6rem] text-6xl leading-none text-[#FFD700] drop-shadow-[0_0_18px_rgba(255,215,0,0.24)] md:text-8xl`}
-            >
+            <p className="font-[cursive] mb-[-0.6rem] text-6xl leading-none text-[#FFD700] drop-shadow-[0_0_18px_rgba(255,215,0,0.24)] md:text-8xl">
               Capture
             </p>
 
-            <h1
-              className={`${playfair.className} max-w-3xl text-5xl font-black leading-[0.9] tracking-tight md:text-7xl`}
-            >
+            <h1 className="font-serif max-w-3xl text-5xl font-black leading-[0.9] tracking-tight md:text-7xl">
               Moments that
               <span className="block bg-gradient-to-r from-[#8A5A00] via-[#FFD700] to-[#FFF1B8] bg-clip-text text-transparent">
                 feel perfect.
@@ -223,14 +200,14 @@ export default function PhotographyPage() {
                 alt="Graduation photography session"
                 className="absolute inset-0 h-full w-full object-cover"
               />
+
               <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent" />
 
               <div className="absolute bottom-0 left-0 right-0 p-6">
-                <p
-                  className={`${script.className} text-6xl leading-none text-[#FFF1B8] drop-shadow-[0_0_18px_rgba(255,243,208,0.35)]`}
-                >
+                <p className="font-[cursive] text-6xl leading-none text-[#FFF1B8] drop-shadow-[0_0_18px_rgba(255,243,208,0.35)]">
                   Photography
                 </p>
+
                 <p className="mt-2 text-xs font-black uppercase tracking-[0.25em] text-[#FFD700]">
                   Graduation • Kids • Family • Events
                 </p>
@@ -247,13 +224,11 @@ export default function PhotographyPage() {
             Choose Your Session
           </p>
 
-          <p className={`${script.className} mt-3 text-7xl text-[#FFD700]`}>
+          <p className="font-[cursive] mt-3 text-7xl text-[#FFD700]">
             Photo
           </p>
 
-          <h2
-            className={`${playfair.className} mt-[-0.8rem] text-4xl font-black md:text-6xl`}
-          >
+          <h2 className="font-serif mt-[-0.8rem] text-4xl font-black md:text-6xl">
             Session Options
           </h2>
 
@@ -269,9 +244,7 @@ export default function PhotographyPage() {
               key={item.title}
               className="rounded-[2rem] border border-[#FFD700]/20 bg-white/[0.05] p-6"
             >
-              <h3
-                className={`${playfair.className} text-2xl font-black text-[#FFF1B8] md:text-3xl`}
-              >
+              <h3 className="font-serif text-2xl font-black text-[#FFF1B8] md:text-3xl">
                 {item.title}
               </h3>
 
@@ -298,13 +271,11 @@ export default function PhotographyPage() {
               Portfolio
             </p>
 
-            <p className={`${script.className} mt-3 text-7xl text-[#ffc4dc]`}>
+            <p className="font-[cursive] mt-3 text-7xl text-[#ffc4dc]">
               Featured
             </p>
 
-            <h2
-              className={`${playfair.className} mt-[-0.8rem] text-4xl font-black md:text-6xl`}
-            >
+            <h2 className="font-serif mt-[-0.8rem] text-4xl font-black md:text-6xl">
               Photography Work
             </h2>
           </div>
@@ -321,6 +292,7 @@ export default function PhotographyPage() {
                     alt={photo.title}
                     className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                   />
+
                   <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/5 to-transparent" />
 
                   <div className="absolute bottom-0 left-0 right-0 p-5">
@@ -328,9 +300,7 @@ export default function PhotographyPage() {
                       {photo.label}
                     </p>
 
-                    <h3
-                      className={`${playfair.className} mt-1 text-2xl font-black text-[#FFF1B8]`}
-                    >
+                    <h3 className="font-serif mt-1 text-2xl font-black text-[#FFF1B8]">
                       {photo.title}
                     </h3>
                   </div>
@@ -351,13 +321,11 @@ export default function PhotographyPage() {
             Book Now
           </p>
 
-          <p className={`${script.className} mt-3 text-7xl text-[#ffc4dc]`}>
+          <p className="font-[cursive] mt-3 text-7xl text-[#ffc4dc]">
             Ready
           </p>
 
-          <h2
-            className={`${playfair.className} mx-auto mt-[-0.8rem] max-w-3xl text-4xl font-black md:text-7xl`}
-          >
+          <h2 className="font-serif mx-auto mt-[-0.8rem] max-w-3xl text-4xl font-black md:text-7xl">
             To book your session?
           </h2>
 
@@ -386,6 +354,7 @@ export default function PhotographyPage() {
               <span className="font-black text-[#FFD700]">Email:</span>{" "}
               Lookofperfection@gmail.com
             </p>
+
             <p className="mt-2">
               <span className="font-black text-[#FFD700]">Location:</span>{" "}
               3322 South Memorial Parkway Frontage Rd, Suite 623
@@ -396,7 +365,7 @@ export default function PhotographyPage() {
 
       {/* FOOTER */}
       <footer className="border-t border-white/10 px-6 py-10 text-center">
-        <p className={`${script.className} text-5xl text-[#FFF1B8]`}>
+        <p className="font-[cursive] text-5xl text-[#FFF1B8]">
           Look Of Perfection
         </p>
 

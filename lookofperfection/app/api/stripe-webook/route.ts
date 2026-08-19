@@ -3,26 +3,28 @@ import { NextResponse } from "next/server";
 import Stripe from "stripe";
 import { createClient } from "@supabase/supabase-js";
 
-// Create Stripe server instance using your secret key
-const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);
+export const runtime = "nodejs";
 
-// Create Supabase admin client using service role key
-// This lets the webhook write to your database securely on the server
-const supabase = createClient(
+const stripe = new Stripe(
+  process.env.STRIPE_SECRET_KEY!
+);
+
+const supabaseAdmin = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL!,
   process.env.SUPABASE_SERVICE_ROLE_KEY!
 );
 
 export async function POST(req: Request) {
-  // Read raw body text exactly as Stripe sends it
   const body = await req.text();
 
-  // Get Stripe signature from request headers
-  const signature = (await headers()).get("stripe-signature");
+  const signature =
+    (await headers()).get("stripe-signature");
 
   if (!signature) {
     return NextResponse.json(
-      { error: "Missing Stripe signature." },
+      {
+        error: "Missing Stripe signature.",
+      },
       { status: 400 }
     );
   }
@@ -30,77 +32,157 @@ export async function POST(req: Request) {
   let event: Stripe.Event;
 
   try {
-    // Verify the webhook really came from Stripe
     event = stripe.webhooks.constructEvent(
       body,
       signature,
       process.env.STRIPE_WEBHOOK_SECRET!
     );
   } catch (error) {
-    console.error("Webhook signature verification failed:", error);
+    console.error(
+      "Stripe webhook signature error:",
+      error
+    );
 
     return NextResponse.json(
-      { error: "Invalid Stripe webhook signature." },
+      {
+        error: "Invalid Stripe webhook signature.",
+      },
       { status: 400 }
     );
   }
 
-  // Handle successful checkout completion
   if (event.type === "checkout.session.completed") {
-    const session = event.data.object as Stripe.Checkout.Session;
+    const session =
+      event.data.object as Stripe.Checkout.Session;
 
-    // Pull booking data back out of Stripe metadata
-    const metadata = session.metadata || {};
+    if (session.payment_status !== "paid") {
+      return NextResponse.json({
+        received: true,
+      });
+    }
 
-    const appointmentPayload = {
-      client_name: metadata.client_name || "",
-      client_email: metadata.client_email || "",
-      client_phone: metadata.client_phone || "",
-      service_id: metadata.service_id || null,
-      service_name: metadata.service_name || "",
-      date: metadata.date || "",
-      time: metadata.time || "",
-      status: "booked",
-      payment_status: session.payment_status || "paid",
-      stripe_session_id: session.id,
-      pay_option: metadata.pay_option || "deposit",
-      amount_paid: Number(metadata.amount_paid || 0),
-      tip: Number(metadata.tip || 0),
-    };
+    const metadata = session.metadata ?? {};
 
-    // Optional safety check so same Stripe session does not insert twice
-    const { data: existingAppointment, error: existingError } = await supabase
-      .from("appointments")
-      .select("id")
-      .eq("stripe_session_id", session.id)
-      .maybeSingle();
+    const { data: existingAppointment, error: findError } =
+      await supabaseAdmin
+        .from("appointments")
+        .select("id")
+        .eq("stripe_session_id", session.id)
+        .maybeSingle();
 
-    if (existingError) {
-      console.error("Error checking existing appointment:", existingError);
+    if (findError) {
+      console.error(
+        "Could not locate pending appointment:",
+        findError
+      );
 
       return NextResponse.json(
-        { error: "Database check failed." },
+        {
+          error: "Database lookup failed.",
+        },
         { status: 500 }
       );
     }
 
-    // Only insert if this Stripe session has not already been saved
-    if (!existingAppointment) {
-      const { error: insertError } = await supabase
-        .from("appointments")
-        .insert([appointmentPayload]);
+    if (existingAppointment) {
+      const { error: updateError } =
+        await supabaseAdmin
+          .from("appointments")
+          .update({
+            status: "confirmed",
+            payment_status:
+              session.payment_status,
+            amount_paid: Number(
+              metadata.amount_paid || 0
+            ),
+            tip: Number(metadata.tip || 0),
+          })
+          .eq("id", existingAppointment.id);
 
-      if (insertError) {
-        console.error("Error inserting appointment:", insertError);
+      if (updateError) {
+        console.error(
+          "Appointment confirmation error:",
+          updateError
+        );
 
         return NextResponse.json(
-          { error: "Failed to save appointment." },
+          {
+            error:
+              "Failed to confirm appointment.",
+          },
+          { status: 500 }
+        );
+      }
+    } else {
+      const { error: insertError } =
+        await supabaseAdmin
+          .from("appointments")
+          .insert([
+            {
+              client_name:
+                metadata.client_name || "",
+              client_email:
+                metadata.client_email || "",
+              client_phone:
+                metadata.client_phone || "",
+              service_id:
+                metadata.service_id || null,
+              service_name:
+                metadata.service_name || "",
+              date: metadata.date || "",
+              time: metadata.time || "",
+              status: "confirmed",
+              payment_status:
+                session.payment_status,
+              stripe_session_id: session.id,
+              pay_option:
+                metadata.pay_option || "deposit",
+              amount_paid: Number(
+                metadata.amount_paid || 0
+              ),
+              tip: Number(metadata.tip || 0),
+            },
+          ]);
+
+      if (insertError) {
+        console.error(
+          "Appointment insert error:",
+          insertError
+        );
+
+        return NextResponse.json(
+          {
+            error:
+              "Failed to save appointment.",
+          },
           { status: 500 }
         );
       }
     }
   }
 
-  // Return success to Stripe
-  return NextResponse.json({ received: true });
+  if (event.type === "checkout.session.expired") {
+    const session =
+      event.data.object as Stripe.Checkout.Session;
+
+    const { error } = await supabaseAdmin
+      .from("appointments")
+      .update({
+        status: "cancelled",
+        payment_status: "unpaid",
+      })
+      .eq("stripe_session_id", session.id)
+      .eq("status", "pending");
+
+    if (error) {
+      console.error(
+        "Could not release expired appointment:",
+        error
+      );
+    }
+  }
+
+  return NextResponse.json({
+    received: true,
+  });
 }

@@ -1,20 +1,3 @@
-import { Great_Vibes, Montserrat, Playfair_Display } from "next/font/google";
-
-const playfair = Playfair_Display({
-  subsets: ["latin"],
-  weight: ["600", "700", "800", "900"],
-});
-
-const script = Great_Vibes({
-  subsets: ["latin"],
-  weight: "400",
-});
-
-const montserrat = Montserrat({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800", "900"],
-});
-
 export default function Home() {
   const policies = [
     {
@@ -44,18 +27,15 @@ export default function Home() {
   ];
 
   return (
-    <main
-      className={`${montserrat.className} min-h-screen overflow-hidden bg-[#030202] pb-24 text-white`}
-    >
+    <main className="font-sans min-h-screen overflow-hidden bg-[#030202] pb-24 text-white">
       {/* STICKY TOP HEADER */}
       <header className="sticky top-0 z-50 border-b border-[#FFD700]/20 bg-[#030202]/90 backdrop-blur-xl">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3 md:px-8 md:py-4">
           <a href="#" className="min-w-0">
-            <p
-              className={`${playfair.className} truncate text-lg font-black tracking-wide text-[#FFF1B8] md:text-2xl`}
-            >
+            <p className="font-serif truncate text-lg font-black tracking-wide text-[#FFF1B8] md:text-2xl">
               Look Of Perfection
             </p>
+
             <p className="mt-0.5 text-[9px] font-bold uppercase tracking-[0.28em] text-[#FFD700] md:text-[10px]">
               Huntsville, AL
             </p>
@@ -101,15 +81,11 @@ export default function Home() {
               Lashes • Photography • Beauty
             </p>
 
-            <p
-              className={`${script.className} mb-[-0.6rem] text-6xl leading-none text-[#FFD700] drop-shadow-[0_0_18px_rgba(255,215,0,0.24)] md:text-8xl`}
-            >
+            <p className="font-[cursive] mb-[-0.6rem] text-6xl leading-none text-[#FFD700] drop-shadow-[0_0_18px_rgba(255,215,0,0.24)] md:text-8xl">
               Luxury
             </p>
 
-            <h1
-              className={`${playfair.className} max-w-3xl text-5xl font-black leading-[0.9] tracking-tight md:text-7xl`}
-            >
+            <h1 className="font-serif max-w-3xl text-5xl font-black leading-[0.9] tracking-tight md:text-7xl">
               Pretty looks.
               <span className="block bg-gradient-to-r from-[#8A5A00] via-[#FFD700] to-[#FFF1B8] bg-clip-text text-transparent">
                 Perfect moments.
@@ -139,15 +115,11 @@ export default function Home() {
             </div>
 
             <div className="mt-8 rounded-[2rem] border border-[#ffc4dc]/20 bg-white/[0.045] p-5 md:mt-10 md:p-6">
-              <p
-                className={`${script.className} text-6xl leading-none text-[#ffc4dc] md:text-7xl`}
-              >
+              <p className="font-[cursive] text-6xl leading-none text-[#ffc4dc] md:text-7xl">
                 Hey ladies,
               </p>
 
-              <h2
-                className={`${playfair.className} mt-[-0.4rem] text-3xl font-black leading-tight text-[#FFF1B8] md:text-5xl`}
-              >
+              <h2 className="font-serif mt-[-0.4rem] text-3xl font-black leading-tight text-[#FFF1B8] md:text-5xl">
                 welcome to your beauty experience.
               </h2>
 
@@ -168,21 +140,19 @@ export default function Home() {
                     Welcome To
                   </p>
 
-                  <h2
-                    className={`${playfair.className} mt-3 text-4xl font-black leading-none text-[#FFF1B8] md:text-5xl`}
-                  >
+                  <h2 className="font-serif mt-3 text-4xl font-black leading-none text-[#FFF1B8] md:text-5xl">
                     Look Of
                     <br />
                     Perfection
                   </h2>
 
                   <div className="mx-auto my-8 flex h-48 w-48 items-center justify-center overflow-hidden rounded-full border border-[#ffc4dc]/35 bg-black/40 shadow-[0_0_50px_rgba(255,196,220,0.18)] md:h-56 md:w-56">
-                    {/* 
+                    {/*
                       Put her logo/image inside the public folder.
                       Example: public/logo.png
 
                       Then replace the placeholder below with:
-                      
+
                       <img
                         src="/logo.png"
                         alt="Look Of Perfection logo"
@@ -191,20 +161,17 @@ export default function Home() {
                     */}
 
                     <div className="text-center">
-                      <p
-                        className={`${script.className} text-6xl leading-none text-[#ffc4dc]`}
-                      >
+                      <p className="font-[cursive] text-6xl leading-none text-[#ffc4dc]">
                         Add
                       </p>
+
                       <p className="mt-1 text-[10px] font-black uppercase tracking-[0.25em] text-[#FFD700]">
                         Logo / Photo
                       </p>
                     </div>
                   </div>
 
-                  <p
-                    className={`${script.className} text-5xl leading-none text-[#FFF1B8] drop-shadow-[0_0_18px_rgba(255,243,208,0.35)] md:text-6xl`}
-                  >
+                  <p className="font-[cursive] text-5xl leading-none text-[#FFF1B8] drop-shadow-[0_0_18px_rgba(255,243,208,0.35)] md:text-6xl">
                     Book Your Glow
                   </p>
 
@@ -219,19 +186,20 @@ export default function Home() {
       </section>
 
       {/* POLICIES */}
-      <section id="policies" className="mx-auto max-w-5xl px-4 py-10 md:px-8 md:py-16">
+      <section
+        id="policies"
+        className="mx-auto max-w-5xl px-4 py-10 md:px-8 md:py-16"
+      >
         <div className="text-center">
           <p className="text-[10px] font-black uppercase tracking-[0.35em] text-[#ffc4dc] md:text-xs">
             Please Read
           </p>
 
-          <p className={`${script.className} mt-2 text-6xl leading-none text-[#FFD700] md:text-7xl`}>
+          <p className="font-[cursive] mt-2 text-6xl leading-none text-[#FFD700] md:text-7xl">
             Booking
           </p>
 
-          <h2
-            className={`${playfair.className} mt-[-0.6rem] text-4xl font-black md:text-6xl`}
-          >
+          <h2 className="font-serif mt-[-0.6rem] text-4xl font-black md:text-6xl">
             Policies
           </h2>
 
@@ -250,9 +218,7 @@ export default function Home() {
                 {index + 1}
               </div>
 
-              <h3
-                className={`${playfair.className} mt-3 text-base font-black text-[#FFD700] md:text-xl`}
-              >
+              <h3 className="font-serif mt-3 text-base font-black text-[#FFD700] md:text-xl">
                 {policy.title}
               </h3>
 
@@ -270,13 +236,11 @@ export default function Home() {
         className="border-y border-[#FFD700]/15 bg-white/[0.025] px-4 py-12 md:px-8 md:py-16"
       >
         <div className="mx-auto max-w-5xl text-center">
-          <p className={`${script.className} text-7xl text-[#ffc4dc]`}>
+          <p className="font-[cursive] text-7xl text-[#ffc4dc]">
             Start Here
           </p>
 
-          <h2
-            className={`${playfair.className} mt-[-0.8rem] text-4xl font-black md:text-6xl`}
-          >
+          <h2 className="font-serif mt-[-0.8rem] text-4xl font-black md:text-6xl">
             What are you here for?
           </h2>
 
@@ -293,9 +257,7 @@ export default function Home() {
                 Lash Booking
               </p>
 
-              <h3
-                className={`${playfair.className} mt-3 text-3xl font-black text-[#FFF1B8] md:text-5xl`}
-              >
+              <h3 className="font-serif mt-3 text-3xl font-black text-[#FFF1B8] md:text-5xl">
                 Lash Menu
               </h3>
 
@@ -317,9 +279,7 @@ export default function Home() {
                 Photo Booking
               </p>
 
-              <h3
-                className={`${playfair.className} mt-3 text-3xl font-black text-[#FFF1B8] md:text-5xl`}
-              >
+              <h3 className="font-serif mt-3 text-3xl font-black text-[#FFF1B8] md:text-5xl">
                 Photography
               </h3>
 
@@ -340,7 +300,7 @@ export default function Home() {
       <section className="mx-auto max-w-5xl px-4 py-12 md:px-8 md:py-16">
         <div className="grid gap-5 md:grid-cols-2">
           <div className="rounded-[2rem] border border-[#FFD700]/25 bg-white/[0.05] p-6 md:p-8">
-            <p className={`${script.className} text-7xl text-[#FFF1B8]`}>
+            <p className="font-[cursive] text-7xl text-[#FFF1B8]">
               Contact
             </p>
 
@@ -352,7 +312,9 @@ export default function Home() {
 
               <div className="rounded-2xl border border-white/10 bg-black/25 p-4">
                 Email:{" "}
-                <span className="text-[#ffc4dc]">lookofperfection@example.com</span>
+                <span className="text-[#ffc4dc]">
+                  lookofperfection@example.com
+                </span>
               </div>
 
               <div className="rounded-2xl border border-white/10 bg-black/25 p-4">
@@ -361,19 +323,19 @@ export default function Home() {
 
               <div className="rounded-2xl border border-white/10 bg-black/25 p-4">
                 Location:{" "}
-                <span className="text-[#ffc4dc]">3322 South Memorial Parkway Frontage Rd, Suite 623</span>
+                <span className="text-[#ffc4dc]">
+                  3322 South Memorial Parkway Frontage Rd, Suite 623
+                </span>
               </div>
             </div>
           </div>
 
           <div className="rounded-[2rem] border border-[#ffc4dc]/25 bg-[linear-gradient(135deg,_rgba(255,196,220,0.12),_rgba(255,215,0,0.08),_rgba(255,255,255,0.03))] p-6 text-center md:p-8">
-            <p className={`${script.className} text-7xl text-[#FFF1B8]`}>
+            <p className="font-[cursive] text-7xl text-[#FFF1B8]">
               Tag Us
             </p>
 
-            <h2
-              className={`${playfair.className} mt-[-0.7rem] text-3xl font-black uppercase tracking-tight md:text-5xl`}
-            >
+            <h2 className="font-serif mt-[-0.7rem] text-3xl font-black uppercase tracking-tight md:text-5xl">
               In Your Selfies
             </h2>
 
@@ -391,7 +353,7 @@ export default function Home() {
 
       {/* FOOTER */}
       <footer className="border-t border-white/10 px-6 py-10 text-center">
-        <p className={`${script.className} text-5xl text-[#FFF1B8]`}>
+        <p className="font-[cursive] text-5xl text-[#FFF1B8]">
           Look Of Perfection
         </p>
 

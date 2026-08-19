@@ -1,20 +1,4 @@
 import Link from "next/link";
-import { Great_Vibes, Montserrat, Playfair_Display } from "next/font/google";
-
-const playfair = Playfair_Display({
-  subsets: ["latin"],
-  weight: ["600", "700", "800", "900"],
-});
-
-const script = Great_Vibes({
-  subsets: ["latin"],
-  weight: "400",
-});
-
-const montserrat = Montserrat({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800", "900"],
-});
 
 export default function LashesPage() {
   const lashServices = [
@@ -83,18 +67,15 @@ export default function LashesPage() {
   ];
 
   return (
-    <main
-      className={`${montserrat.className} min-h-screen overflow-hidden bg-[#030202] pb-24 text-white`}
-    >
+    <main className="font-sans min-h-screen overflow-hidden bg-[#030202] pb-24 text-white">
       {/* HEADER */}
       <header className="sticky top-0 z-50 border-b border-[#FFD700]/20 bg-[#030202]/90 backdrop-blur-xl">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 md:px-8 md:py-4">
           <Link href="/" className="min-w-0">
-            <p
-              className={`${playfair.className} truncate text-lg font-black tracking-wide text-[#FFF1B8] md:text-2xl`}
-            >
+            <p className="font-serif truncate text-lg font-black tracking-wide text-[#FFF1B8] md:text-2xl">
               Look Of Perfection
             </p>
+
             <p className="mt-0.5 text-[9px] font-bold uppercase tracking-[0.28em] text-[#FFD700] md:text-[10px]">
               Lash Menu
             </p>
@@ -109,7 +90,7 @@ export default function LashesPage() {
             </Link>
 
             <a
-              href="#book"
+              href="/book?category=lash"
               className="rounded-full bg-gradient-to-r from-[#8A5A00] via-[#FFD700] to-[#FFF1B8] px-4 py-2.5 text-[11px] font-black uppercase tracking-[0.12em] text-black shadow-[0_12px_30px_rgba(255,215,0,0.2)] transition hover:scale-[1.02]"
             >
               Book
@@ -129,7 +110,7 @@ export default function LashesPage() {
           </Link>
 
           <a
-            href="#book"
+            href="/book?category=lash"
             className="rounded-full bg-gradient-to-r from-[#8A5A00] via-[#FFD700] to-[#FFF1B8] px-4 py-3 text-center text-xs font-black uppercase tracking-[0.1em] text-black"
           >
             Book Lashes
@@ -149,15 +130,11 @@ export default function LashesPage() {
               Lashes • Beauty • Confidence
             </p>
 
-            <p
-              className={`${script.className} mb-[-0.6rem] text-6xl leading-none text-[#FFD700] drop-shadow-[0_0_18px_rgba(255,215,0,0.24)] md:text-8xl`}
-            >
+            <p className="font-[cursive] mb-[-0.6rem] text-6xl leading-none text-[#FFD700] drop-shadow-[0_0_18px_rgba(255,215,0,0.24)] md:text-8xl">
               Book
             </p>
 
-            <h1
-              className={`${playfair.className} max-w-3xl text-5xl font-black leading-[0.9] tracking-tight md:text-7xl`}
-            >
+            <h1 className="font-serif max-w-3xl text-5xl font-black leading-[0.9] tracking-tight md:text-7xl">
               Your lash
               <span className="block bg-gradient-to-r from-[#8A5A00] via-[#FFD700] to-[#FFF1B8] bg-clip-text text-transparent">
                 appointment.
@@ -171,7 +148,7 @@ export default function LashesPage() {
 
             <div className="mt-7 grid grid-cols-2 gap-3 sm:flex sm:flex-row md:mt-9">
               <a
-                href="#book"
+                href="/book?category=lash"
                 className="rounded-full bg-gradient-to-r from-[#8A5A00] via-[#FFD700] to-[#FFF1B8] px-5 py-3.5 text-center text-xs font-black uppercase tracking-[0.1em] text-black shadow-[0_22px_55px_rgba(255,215,0,0.24)] transition hover:scale-[1.02] md:px-8 md:py-4 md:text-sm"
               >
                 Book Lashes
@@ -193,14 +170,14 @@ export default function LashesPage() {
                 alt="Lash extensions close-up"
                 className="absolute inset-0 h-full w-full object-cover"
               />
+
               <div className="absolute inset-0 bg-gradient-to-t from-black via-black/15 to-transparent" />
 
               <div className="absolute bottom-0 left-0 right-0 p-6">
-                <p
-                  className={`${script.className} text-6xl leading-none text-[#FFF1B8] drop-shadow-[0_0_18px_rgba(255,243,208,0.35)]`}
-                >
+                <p className="font-[cursive] text-6xl leading-none text-[#FFF1B8] drop-shadow-[0_0_18px_rgba(255,243,208,0.35)]">
                   Lash Menu
                 </p>
+
                 <p className="mt-2 text-xs font-black uppercase tracking-[0.25em] text-[#FFD700]">
                   Classic • Hybrid • Volume • Fills
                 </p>
@@ -217,13 +194,11 @@ export default function LashesPage() {
             Choose Your Look
           </p>
 
-          <p className={`${script.className} mt-3 text-7xl text-[#FFD700]`}>
+          <p className="font-[cursive] mt-3 text-7xl text-[#FFD700]">
             Lash
           </p>
 
-          <h2
-            className={`${playfair.className} mt-[-0.8rem] text-4xl font-black md:text-6xl`}
-          >
+          <h2 className="font-serif mt-[-0.8rem] text-4xl font-black md:text-6xl">
             Service Menu
           </h2>
 
@@ -241,9 +216,7 @@ export default function LashesPage() {
             >
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <h3
-                    className={`${playfair.className} text-2xl font-black text-[#FFF1B8]`}
-                  >
+                  <h3 className="font-serif text-2xl font-black text-[#FFF1B8]">
                     {service.name}
                   </h3>
 
@@ -265,13 +238,11 @@ export default function LashesPage() {
       <section className="border-y border-[#FFD700]/15 bg-white/[0.025] px-4 py-12 md:px-8 md:py-16">
         <div className="mx-auto max-w-6xl">
           <div className="text-center">
-            <p className={`${script.className} text-7xl text-[#ffc4dc]`}>
+            <p className="font-[cursive] text-7xl text-[#ffc4dc]">
               Prepare
             </p>
 
-            <h2
-              className={`${playfair.className} mt-[-0.8rem] text-4xl font-black md:text-6xl`}
-            >
+            <h2 className="font-serif mt-[-0.8rem] text-4xl font-black md:text-6xl">
               Before Your Appointment
             </h2>
 
@@ -295,19 +266,20 @@ export default function LashesPage() {
       </section>
 
       {/* GALLERY */}
-      <section id="gallery" className="mx-auto max-w-6xl px-4 py-12 md:px-8 md:py-16">
+      <section
+        id="gallery"
+        className="mx-auto max-w-6xl px-4 py-12 md:px-8 md:py-16"
+      >
         <div className="mb-8 text-center">
           <p className="text-[10px] font-black uppercase tracking-[0.45em] text-[#FFD700] md:text-xs">
             Portfolio
           </p>
 
-          <p className={`${script.className} mt-3 text-7xl text-[#ffc4dc]`}>
+          <p className="font-[cursive] mt-3 text-7xl text-[#ffc4dc]">
             Lash
           </p>
 
-          <h2
-            className={`${playfair.className} mt-[-0.8rem] text-4xl font-black md:text-6xl`}
-          >
+          <h2 className="font-serif mt-[-0.8rem] text-4xl font-black md:text-6xl">
             Work
           </h2>
         </div>
@@ -324,6 +296,7 @@ export default function LashesPage() {
                   alt={photo.title}
                   className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                 />
+
                 <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/5 to-transparent" />
 
                 <div className="absolute bottom-0 left-0 right-0 p-5">
@@ -331,9 +304,7 @@ export default function LashesPage() {
                     {photo.label}
                   </p>
 
-                  <h3
-                    className={`${playfair.className} mt-1 text-2xl font-black text-[#FFF1B8]`}
-                  >
+                  <h3 className="font-serif mt-1 text-2xl font-black text-[#FFF1B8]">
                     {photo.title}
                   </h3>
                 </div>
@@ -353,27 +324,25 @@ export default function LashesPage() {
             Book Now
           </p>
 
-          <p className={`${script.className} mt-3 text-7xl text-[#ffc4dc]`}>
+          <p className="font-[cursive] mt-3 text-7xl text-[#ffc4dc]">
             Ready
           </p>
 
-          <h2
-            className={`${playfair.className} mx-auto mt-[-0.8rem] max-w-3xl text-4xl font-black md:text-7xl`}
-          >
+          <h2 className="font-serif mx-auto mt-[-0.8rem] max-w-3xl text-4xl font-black md:text-7xl">
             To book your lashes?
           </h2>
 
           <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-white/65 md:text-lg md:leading-8">
-            Tap below to request a lash appointment.
+            Choose your service, date, and available time to book your appointment.
           </p>
 
           <div className="mt-7 grid gap-3 sm:grid-cols-2">
-            <a
-              href="mailto:Lookofperfection@gmail.com?subject=Lash%20Appointment%20Request"
+            <Link
+              href="/book?category=lash"
               className="rounded-full bg-gradient-to-r from-[#8A5A00] via-[#FFD700] to-[#FFF1B8] px-6 py-4 text-xs font-black uppercase tracking-[0.12em] text-black shadow-[0_18px_45px_rgba(255,215,0,0.2)] transition hover:scale-[1.02] md:text-sm"
             >
-              Request Lash Appointment
-            </a>
+              Book Lash Appointment
+            </Link>
 
             <Link
               href="/"
@@ -388,6 +357,7 @@ export default function LashesPage() {
               <span className="font-black text-[#FFD700]">Email:</span>{" "}
               Lookofperfection@gmail.com
             </p>
+
             <p className="mt-2">
               <span className="font-black text-[#FFD700]">Location:</span>{" "}
               3322 South Memorial Parkway Frontage Rd, Suite 623
@@ -398,7 +368,7 @@ export default function LashesPage() {
 
       {/* FOOTER */}
       <footer className="border-t border-white/10 px-6 py-10 text-center">
-        <p className={`${script.className} text-5xl text-[#FFF1B8]`}>
+        <p className="font-[cursive] text-5xl text-[#FFF1B8]">
           Look Of Perfection
         </p>
 
